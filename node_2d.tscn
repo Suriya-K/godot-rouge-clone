@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cu7lhirtmluje" path="res://Game.cs" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://b7v2bqpvyhu47" path="res://resources/kenney_1-bit-pack/Tilesheet/monochrome_packed.png" id="2_epypp"]
 [ext_resource type="Script" uid="uid://bn5jhg7rv0h87" path="res://scripts/EventHandler.cs" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://cw44m6cm5bg0i" path="res://MousePosLabel.cs" id="4_0hol4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
 atlas = ExtResource("2_epypp")
@@ -17,3 +18,11 @@ centered = false
 
 [node name="EventHandler" type="Node" parent="." unique_id=408392551]
 script = ExtResource("3_0hol4")
+
+[node name="MousePosLabel" type="Label" parent="." unique_id=1437090818]
+offset_left = 8.0
+offset_top = -120.0
+offset_right = 110.0
+offset_bottom = -97.0
+text = "POS: (999,999)"
+script = ExtResource("4_0hol4")
