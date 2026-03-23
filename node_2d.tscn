@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://bvj7yxmuw7tmu"]
 
 [ext_resource type="Script" uid="uid://cu7lhirtmluje" path="res://Game.cs" id="1_epypp"]
-[ext_resource type="Texture2D" uid="uid://b7v2bqpvyhu47" path="res://resources/kenney_1-bit-pack/Tilesheet/monochrome_packed.png" id="2_epypp"]
 [ext_resource type="Script" uid="uid://bn5jhg7rv0h87" path="res://scripts/EventHandler.cs" id="3_0hol4"]
 [ext_resource type="Script" uid="uid://cw44m6cm5bg0i" path="res://MousePosLabel.cs" id="4_0hol4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
-atlas = ExtResource("2_epypp")
-region = Rect2(400, 0, 16, 16)
+[sub_resource type="CanvasTexture" id="CanvasTexture_0hol4"]
+specular_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=1942631509]
 script = ExtResource("1_epypp")
 
-[node name="Player" type="Sprite2D" parent="." unique_id=70502465]
-texture = SubResource("AtlasTexture_q6r6c")
-centered = false
+[node name="Background" type="Sprite2D" parent="." unique_id=333699389]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(575.75, 327.75003)
+scale = Vector2(1152.5, 656.50006)
+texture = SubResource("CanvasTexture_0hol4")
 
 [node name="EventHandler" type="Node" parent="." unique_id=408392551]
 script = ExtResource("3_0hol4")
@@ -26,3 +26,5 @@ offset_right = 110.0
 offset_bottom = -97.0
 text = "POS: (999,999)"
 script = ExtResource("4_0hol4")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1467665162]

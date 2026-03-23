@@ -11,7 +11,7 @@ public partial class Grids : Object
         return WorldPos;
     }
 
-    public static Vector2I WorldTOGrid(Vector2I WorldPos)
+    public static Vector2I WorldToGrid(Vector2I WorldPos)
     {
         Vector2I GridPos = WorldPos / TILE_SIZE;
         return GridPos;

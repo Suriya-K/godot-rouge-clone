@@ -3,15 +3,25 @@ using Godot;
 
 public partial class Game : Node2D
 {
-    private Vector2I PlayerGridPos = Vector2I.Zero;
-    private Sprite2D Player;
+    private Entity Player;
     private EventHandler EventHandler;
+    private Node2D Entities;
+
+    private EntityDefinition EntityDefinition = GD.Load<EntityDefinition>(
+        "res://resources/entities/EntityDefinition.tres"
+    );
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
+        Entities = GetNode<Node2D>("Entities");
         EventHandler = GetNode<EventHandler>("EventHandler");
-        Player = GetNode<Sprite2D>("Player");
+        Vector2I playerStartPos = Grids.WorldToGrid((Vector2I)GetViewportRect().Size.Floor() / 2);
+        Player = new Entity(playerStartPos, EntityDefinition);
+        Entities.AddChild(Player);
+        Entity Npc = new Entity(playerStartPos + Vector2I.Right, EntityDefinition);
+        Npc.Modulate = Colors.OrangeRed;
+        Entities.AddChild(Npc);
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,8 +31,7 @@ public partial class Game : Node2D
 
         if (action is MovementAction moveAction)
         {
-            PlayerGridPos += moveAction.offset;
-            Player.Position = Grids.GridToWorld(PlayerGridPos);
+            Player.Move(moveAction.MoveDirection);
         }
         else if (action is EscapeAction escapeAction)
         {

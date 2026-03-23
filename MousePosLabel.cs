@@ -15,7 +15,7 @@ public partial class MousePosLabel : Label
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
-        Vector2I gridPos = Grids.WorldTOGrid((Vector2I)GetViewport().GetMousePosition());
+        Vector2I gridPos = Grids.WorldToGrid((Vector2I)GetViewport().GetMousePosition());
         this.Position = GetViewport().GetMousePosition() + offset;
         this.Text = string.Format("POS: ({0},{1})", gridPos.X, gridPos.Y);
     }
