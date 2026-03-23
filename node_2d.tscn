@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bvj7yxmuw7tmu"]
+
+[ext_resource type="Script" uid="uid://cu7lhirtmluje" path="res://Game.cs" id="1_epypp"]
+[ext_resource type="Texture2D" uid="uid://b7v2bqpvyhu47" path="res://resources/kenney_1-bit-pack/Tilesheet/monochrome_packed.png" id="2_epypp"]
+[ext_resource type="Script" uid="uid://bn5jhg7rv0h87" path="res://scripts/EventHandler.cs" id="3_0hol4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
+atlas = ExtResource("2_epypp")
+region = Rect2(400, 0, 16, 16)
+
+[node name="Game" type="Node2D" unique_id=1942631509]
+script = ExtResource("1_epypp")
+
+[node name="Player" type="Sprite2D" parent="." unique_id=70502465]
+texture = SubResource("AtlasTexture_q6r6c")
+centered = false
+
+[node name="EventHandler" type="Node" parent="." unique_id=408392551]
+script = ExtResource("3_0hol4")
